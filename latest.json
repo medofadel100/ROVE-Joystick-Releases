@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "publishedAt": "2026-01-01T00:00:00Z",
+  "channel": "stable",
+  "app": {
+    "name": "JoyStick ROV Control",
+    "version": "0.1.0",
+    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v0.1.0/ROVE-Joystick-Setup-v0.1.0.exe",
+    "sha256": "<FILL_SHA256>",
+    "size": 0,
+    "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest"
+  },
+  "firmware": {
+    "name": "JoyStick Firmware",
+    "version": "0.1.0",
+    "proto": 1,
+    "mcu": "ATmega328P",
+    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v0.1.0/rove_joystick_firmware_v0.1.0.hex",
+    "sha256": "<FILL_SHA256>",
+    "size": 0
+  },
+  "compat": {
+    "minAppVersionForManifest": "0.1.0",
+    "minFirmwareProto": 1
+  },
+  "legacy": {
+    "latestAppVersion": "0.1.0",
+    "latestFirmwareVersion": "0.1.0"
+  },
+  "repo": {
+    "sourcePrivate": "https://github.com/medofadel100/ROVE-Joystick-Control",
+    "releasesPublic": "https://github.com/medofadel100/ROVE-Joystick-Releases"
+  }
+}
