@@ -3,7 +3,7 @@
   "publishedAt": "2026-12-19T00:00:00Z",
   "channel": "stable",
   "app": {
-    "name": "JoyStick ROV Control",
+    "name": "ROVE Pilot Console",
     "version": "1.3.0",
     "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/ROVE-Joystick-Setup-v1.3.0.exe",
     "sha256": "<FILL_SHA256>",
@@ -12,10 +12,10 @@
     "notes": "v1.3.0 (ROVE Pilot Console): clearer diagnostics, pending-board-upload warning across pages, auto session logs, safer board-command guards, update notes, and bundled firmware/full-setup workflow. Built by Ahmed Fadel."
   },
   "firmware": {
-    "name": "JoyStick Firmware",
+    "name": "ROVE Pilot Console Firmware",
     "version": "1.3.0",
     "proto": 1,
-    "mcu": "ATmega328P",
+    "mcu": "Control Board MCU",
     "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/rove_joystick_firmware_v1.3.0.hex",
     "sha256": "<FILL_SHA256>",
     "size": 0,
