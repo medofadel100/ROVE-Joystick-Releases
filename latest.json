@@ -9,7 +9,7 @@
     "sha256": "<FILL_SHA256>",
     "size": 0,
     "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest",
-    "notes": "v1.3.0 (ROVE Pilot Console): clearer diagnostics, board-upload pending warning across pages, automatic session logs, safer board-command guards, update notes, and full-setup workflow."
+    "notes": "v1.3.0 (ROVE Pilot Console): clearer diagnostics, pending-board-upload warning across pages, auto session logs, safer board-command guards, update notes, and bundled firmware/full-setup workflow. Built by Ahmed Fadel."
   },
   "firmware": {
     "name": "JoyStick Firmware",
