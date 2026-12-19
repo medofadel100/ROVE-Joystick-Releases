@@ -1,67 +1,79 @@
-# ROVE Pilot Console — Public Releases (OTA)
+# ROVE Pilot Console — Public Releases
 
-Public release channel for **ROVE Pilot Console** (desktop control app + firmware HEX updates).
+Public downloads + update manifest for **ROVE Pilot Console**.
 
-This repository is intentionally **artifacts-only** (no source code). It exists so the desktop app can safely check for updates and users can download verified release files manually.
+This repo is the **release/artifacts channel** (not the source-code repo).  
+The actual system behind these releases is a full custom stack engineered by **Ahmed Fadel**:
 
----
-
-## What this project is (quick context)
-ROVE Pilot Console is a Windows desktop tool for an ATmega328P-based ROV joystick controller system. It supports:
-- Live telemetry and diagnostics (serial monitor, status, input/output state)
-- Calibration and output mapping
-- Simulation (keyboard/gamepad) for safe testing
-- Firmware flashing (`.hex`) with a built-in flasher (no avrdude on client machine)
-- Applying/saving settings to the board’s **internal EEPROM** so the board runs standalone
-
-Project author/maintainer: **Ahmed Fadel**
+- custom PCB design (ROV joystick/controller board)
+- embedded firmware (ATmega328P, safety-first)
+- Windows desktop control software (ROVE Pilot Console)
 
 ---
 
-## What you will find here
-- `latest.json` — manifest used by the app’s update checker
-- Firmware files (`.hex`) for board updates
-- App installer/package files (`.exe` / `.zip`) when published
-- Release notes / version metadata in the manifest
+## What this release channel is for
 
-## What is NOT here
-- No source code
-- No private build secrets
+- Host app/firmware release artifacts
+- Host `latest.json` (update manifest used by the desktop app)
+- Let the app check updates and show release notes
+- Provide manual download links for users
+
+No source code is published here.
 
 ---
 
-## How the app checks updates
-1. App reads `latest.json` from this repo (raw GitHub URL).
-2. App compares local versions vs manifest versions.
-3. If a newer version exists, app shows update availability + notes.
-4. Downloaded files are verified by **SHA-256** before use.
+## What the system does (high level)
 
-### Current manifest URL used by the app
+### Hardware (custom board)
+A purpose-built controller board designed with real-world electrical noise in mind:
+- isolation-minded architecture (field/power vs logic vs PC side)
+- cleaner analog handling for joystick axes
+- protected output driving stages
+- safer diagnostics/programming connection
+- practical, maintainable design choices for workshop/field use
+
+### Firmware
+- standalone board operation
+- EEPROM-saved settings (internal MCU EEPROM)
+- safety behaviors (E-Stop, lock modes, USB failsafe)
+- serial diagnostics/config protocol
+
+### Desktop app
+- live telemetry dashboard
+- calibration + mapping
+- keyboard/gamepad simulation
+- serial diagnostics + logs
+- built-in HEX flashing (no avrdude on client machine)
+- update checks with SHA-256 verified downloads
+
+---
+
+## Files in this repo
+
+- `latest.json` — manifest consumed by ROVE Pilot Console
+- release assets attached to GitHub Releases (HEX / installer / zip)
+
+## Manifest URL used by the app
 `https://raw.githubusercontent.com/medofadel100/ROVE-Joystick-Releases/main/latest.json`
 
 ---
 
-## Manual download (if needed)
-You can download files directly from GitHub Releases:
-- https://github.com/medofadel100/ROVE-Joystick-Releases/releases
+## For users
+1. Open the app
+2. Go to **Updates**
+3. Click **Check for Updates**
+4. Download firmware/app package as needed
+
+If automatic download is not used, download from GitHub Releases manually.
+
+## For maintainer (release checklist)
+1. Build firmware HEX / app package
+2. Upload assets to a GitHub Release tag (e.g. `v1.3.0`)
+3. Update `latest.json` (version, URL, sha256, size, notes)
+4. Push `latest.json`
+5. Verify the app detects the update
 
 ---
 
-## Maintainer release checklist (manual)
-1. Build release artifacts (firmware HEX / app installer-zip)
-2. Create GitHub Release tag (example: `v1.3.0`) and upload assets
-3. Update `latest.json` with:
-   - version(s)
-   - URLs
-   - SHA-256
-   - file size
-   - release notes (`notes`)
-4. Commit + push `latest.json`
-5. Open the app and click **Check for Updates**
-
-## Security / integrity
-- The app verifies downloads using SHA-256 from `latest.json`.
-- Do not publish files without matching checksums.
-
-## License / ownership
-Project materials are owned by the project author unless stated otherwise.
+## Credits
+**Ahmed Fadel** — PCB design, embedded firmware, desktop software, system integration.
