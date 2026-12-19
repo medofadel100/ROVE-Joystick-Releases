@@ -1,23 +1,26 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-01-01T00:00:00Z",
+  "publishedAt": "2026-12-19T00:00:00Z",
   "channel": "stable",
   "app": {
     "name": "JoyStick ROV Control",
-    "version": "0.1.0",
-    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v0.1.0/ROVE-Joystick-Setup-v0.1.0.exe",
+    "version": "1.3.0",
+    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/ROVE-Joystick-Setup-v1.3.0.exe",
     "sha256": "<FILL_SHA256>",
     "size": 0,
-    "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest"
+    "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest",
+    "notes": "v1.3.0 (ROVE Pilot Console): clearer diagnostics, board-upload pending warning across pages, automatic session logs, safer board-command guards, update notes, and full-setup workflow."
   },
   "firmware": {
     "name": "JoyStick Firmware",
-    "version": "0.1.0",
+    "version": "1.3.0",
     "proto": 1,
     "mcu": "ATmega328P",
-    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v0.1.0/rove_joystick_firmware_v0.1.0.hex",
+    "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/rove_joystick_firmware_v1.3.0.hex",
     "sha256": "<FILL_SHA256>",
-    "size": 0
+    "size": 0,
+    "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest",
+    "notes": "v1.3.0 firmware: HELP/READ/STREAM/STATUS/TEST_OUT diagnostics, safer mode transitions, EEPROM config persistence."
   },
   "compat": {
     "minAppVersionForManifest": "0.1.0",
