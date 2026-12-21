@@ -10,8 +10,16 @@ It supports the full system created by **Ahmed Fadel**: custom PCB + embedded fi
 ## What this repo provides
 - `latest.json` update manifest (used by the desktop app)
 - Firmware release files (`.hex`)
-- Desktop app release packages/installers (when published)
+- Desktop app portable packages (`.zip`)
 - Release notes / version metadata
+
+---
+
+## Latest release: v1.3.0
+- Firmware: `firmware/rove_joystick_firmware_v1.3.0.hex` (SHA-256 `a627560e...ab31e78`)
+- App: `app/ROVE-Pilot-Console-v1.3.0-portable.zip` (SHA-256 `c626d59d...3c74d5a1`)
+- Notes: [`notes/v1.3.0.md`](notes/v1.3.0.md)
+- Downloads: https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.3.0
 
 ---
 
