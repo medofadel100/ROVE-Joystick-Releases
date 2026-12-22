@@ -9,18 +9,18 @@
     "sha256": "f1c163387d5fd13f82aca2fe62c3fd5e93c76033a8c225b72a250badeb1e3217",
     "size": 51364631,
     "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest",
-    "notes": "v1.3.1 (ROVE Pilot Console): auto-load live board EEPROM settings across all pages on connect, split-pane Serial Monitor with working Auto-scroll freeze/Pause/Hide TELEM, auto-mode Output Test and Manual Simulation with live output pills, fixed scrollable Firmware/Burn layout, clean shutdown, and removed personal name from About page."
+    "notes": "v1.3.1 (ROVE Pilot Console): auto-load live board settings across all pages on connect, split-pane Serial Monitor with Auto-scroll freeze/Pause/telemetry filter, streamlined simulation & output testing with live output indicators, refined scrollable Firmware/Burn layout, clean shutdown, and updated operator console."
   },
   "firmware": {
     "name": "ROVE Pilot Console Firmware",
     "version": "1.3.1",
     "proto": 1,
-    "mcu": "ATmega328P",
+    "mcu": "Control Board MCU",
     "url": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.1/rove_joystick_firmware_v1.3.1.hex",
     "sha256": "914f5e7441a6555114d64d8fa2f5e0a0640a49817761ecf34cbb1814df1f09e6",
     "size": 42915,
     "notesUrl": "https://github.com/medofadel100/ROVE-Joystick-Releases/releases/latest",
-    "notes": "v1.3.1 firmware (CFG_VERSION=2): fixed real Pro Mini pinout mapping matching PCB (BT1=A3, BT2=A2, SAVE_POS=A1), fixed USB_FAILSAFE underflow bug, fixed TEST_OUT_ALL:0 inside MODE:2, added effectiveOutput(), silent ALIVE keepalive, SAVE_BTN:0/1 EEPROM option, full GET_CONFIG (CFG + CFG_AXIS + CFG_MAP), and 4-pin PIN_DIAG."
+    "notes": "v1.3.1 firmware: aligned input mapping, enhanced communication failsafe stability, unified hardware & telemetry output reporting, silent host keepalive, configurable zero-capture button enable/disable, full configuration readback, and expanded input diagnostics."
   },
   "compat": {
     "minAppVersionForManifest": "0.1.0",
