@@ -7,7 +7,7 @@
 Engineered by **Ahmed Fadel**  
 *R&D Engineering — PCB Design • Embedded Systems • Software & Systems Integration*
 
-![Latest Release](https://img.shields.io/badge/release-v1.3.1-0A66C2?style=flat-square)
+![Latest Release](https://img.shields.io/badge/release-v1.4.0-0A66C2?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows-1D4ED8?style=flat-square)
 ![Integrity](https://img.shields.io/badge/downloads-SHA--256%20Verified-059669?style=flat-square)
 ![Channel](https://img.shields.io/badge/channel-stable-D97706?style=flat-square)
@@ -24,14 +24,18 @@ Engineered by **Ahmed Fadel**
 
 ---
 
-## Latest Release — `v1.3.1`
+## Latest Release — `v1.4.0`
 
-- **Desktop App Package:** `ROVE-Pilot-Console-v1.3.1-portable.zip` (`51,364,631` bytes)  
-  `SHA-256`: `f1c163387d5fd13f82aca2fe62c3fd5e93c76033a8c225b72a250badeb1e3217`
-- **Controller Firmware Package:** `rove_joystick_firmware_v1.3.1.hex` (`42,915` bytes)  
-  `SHA-256`: `914f5e7441a6555114d64d8fa2f5e0a0640a49817761ecf34cbb1814df1f09e6`
-- **Release Notes:** [`notes/v1.3.1.md`](notes/v1.3.1.md)
-- **Download Page:** https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.3.1
+- **Full Windows Installer (`.exe`):** `ROVE-Pilot-Console-Setup-v1.4.0.exe` (`37,594,141` bytes)  
+  `SHA-256`: `6e9400ebeded6d8fd845b54cbd756811cd0ad1609810196e6702427a10effaf3`  
+  *Recommended for regular PC use — clean installation, Start Menu/Desktop shortcuts, smooth upgrades, settings safely preserved in `%APPDATA%`.*
+- **Portable USB Edition (`.zip`):** `ROVE-Pilot-Console-v1.4.0-portable.zip` (`51,366,017` bytes)  
+  `SHA-256`: `e7f2cc329436fdc54af3b7312ba01cd34acdc4fc727a2505d0a8d41cee290f72`  
+  *Extract onto any folder or USB flash drive and run directly — keeps `appdata/` beside the executable.*
+- **Controller Firmware (`.hex`):** `rove_joystick_firmware_v1.4.0.hex` (`42,915` bytes)  
+  `SHA-256`: `71e8543aafb27a0dfe2e9ea9c843fc2b0fcdd32181117e48016dfd8fa827a778`
+- **Release Notes:** [`notes/v1.4.0.md`](notes/v1.4.0.md)
+- **Download Page:** https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0
 
 ---
 
