@@ -35,13 +35,23 @@ Instead of combining fragile off-the-shelf breakouts with ad-hoc scripts, every 
 
 ## Latest Release — `v1.4.0`
 
-**Direct Download:** https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0
+[![Download Setup EXE](https://img.shields.io/badge/Download-Full%20Installer%20(.exe)%20v1.4.0-0A66C2?style=for-the-badge)](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-Setup-v1.4.0.exe)
+[![Download Portable ZIP](https://img.shields.io/badge/Download-Portable%20USB%20(.zip)%20v1.4.0-059669?style=for-the-badge)](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-v1.4.0-portable.zip)
+[![Download Firmware HEX](https://img.shields.io/badge/Download-Firmware%20(.hex)%20v1.4.0-D97706?style=for-the-badge)](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/rove_joystick_firmware_v1.4.0.hex)
 
-| Edition / Artifact | Filename | Size | SHA-256 Digest | Best For |
+| Edition / Artifact | Direct Download | Size | SHA-256 Digest | Best For |
 |---|---|---|---|---|
-| **Full Windows Installer** | `ROVE-Pilot-Console-Setup-v1.4.0.exe` | `37.6 MB` (`37,594,141` B) | `6e9400ebeded6d8fd845b54cbd756811cd0ad1609810196e6702427a10effaf3` | Regular PC installations & clean in-place upgrades (preserves user settings in `%APPDATA%`) |
-| **Portable USB Edition** | `ROVE-Pilot-Console-v1.4.0-portable.zip` | `51.4 MB` (`51,366,017` B) | `e7f2cc329436fdc54af3b7312ba01cd34acdc4fc727a2505d0a8d41cee290f72` | Running directly off a USB flash drive or workshop folder (stores `appdata/` beside the executable) |
-| **Controller Firmware** | `rove_joystick_firmware_v1.4.0.hex` | `42.9 KB` (`42,915` B) | `71e8543aafb27a0dfe2e9ea9c843fc2b0fcdd32181117e48016dfd8fa827a778` | Bundled inside both desktop editions and delivered independently over OTA |
+| **Full Windows Installer** | [`ROVE-Pilot-Console-Setup-v1.4.0.exe`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-Setup-v1.4.0.exe) | `37.6 MB` | `6e9400ebeded6d8fd845b54cbd756811cd0ad1609810196e6702427a10effaf3` | Regular PC installations & clean in-place upgrades (preserves settings in `%APPDATA%`) |
+| **Portable USB Edition** | [`ROVE-Pilot-Console-v1.4.0-portable.zip`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-v1.4.0-portable.zip) | `51.4 MB` | `e7f2cc329436fdc54af3b7312ba01cd34acdc4fc727a2505d0a8d41cee290f72` | Running directly off a USB flash drive or folder (stores `appdata/` beside the EXE) |
+| **Controller Firmware** | [`rove_joystick_firmware_v1.4.0.hex`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/rove_joystick_firmware_v1.4.0.hex) | `42.9 KB` | `71e8543aafb27a0dfe2e9ea9c843fc2b0fcdd32181117e48016dfd8fa827a778` | Bundled inside both desktop editions and delivered independently over OTA |
+
+### All Releases — Quick Direct Links
+
+| Version | Full Installer (`.exe`) | Portable USB (`.zip`) | Firmware (`.hex`) | Notes |
+|---|---|---|---|---|
+| **`v1.4.0`** *(Latest)* | [Download `.exe`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-Setup-v1.4.0.exe) | [Download `.zip`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/ROVE-Pilot-Console-v1.4.0-portable.zip) | [Download `.hex`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.4.0/rove_joystick_firmware_v1.4.0.hex) | [v1.4.0](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0) |
+| **`v1.3.1`** | — | [Download `.zip`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.1/ROVE-Pilot-Console-v1.3.1-portable.zip) | [Download `.hex`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.1/rove_joystick_firmware_v1.3.1.hex) | [v1.3.1](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.3.1) |
+| **`v1.3.0`** | — | [Download `.zip`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/ROVE-Pilot-Console-v1.3.0-portable.zip) | [Download `.hex`](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/download/v1.3.0/rove_joystick_firmware_v1.3.0.hex) | [v1.3.0](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.3.0) |
 
 **Release Notes:** [`notes/v1.4.0.md`](notes/v1.4.0.md)
 
@@ -238,25 +248,14 @@ Human-readable, line-delimited ASCII protocol designed for both automated deskto
 ## Verified OTA Release Flow
 
 ```mermaid
-sequenceDiagram
-  autonumber
-  participant App as ROVE Pilot Console (Client)
-  participant Repo as Public Release Manifest (latest.json)
-  participant Assets as GitHub Releases Artifacts
-
-  App->>Repo: GET latest.json (startup or manual check)
-  Repo-->>App: schemaVersion + app / portable / firmware metadata + SHA-256
-  App->>App: Compare App & Board Firmware versions independently
-  Note over App: Display available updates & release notes
-  App->>Assets: Download selected artifact (.exe / .zip / .hex)
-  Assets-->>App: Stream to temporary .part file
-  App->>App: Compute SHA-256 & verify exact match
-  alt Checksum Valid
-    App->>App: Atomically rename .part -> final file
-    Note over App: Launch installer (clean auto-close) or flash HEX directly
-  else Checksum Mismatch
-    App->>App: Delete .part file & abort safely
-  end
+flowchart LR
+  A["1. Desktop App<br/>Startup / Check Updates"] --> B["2. Fetch Manifest<br/>latest.json"]
+  B --> C["3. Independent Version Check<br/>App • Portable • Firmware"]
+  C --> D["4. Stream Artifact<br/>Save to temp .part file"]
+  D --> E{"5. SHA-256 Match?"}
+  E -->|Yes| F["6. Atomic Finalize<br/>Rename .part to final file"]
+  F --> G["Install .exe (auto-close)<br/>Extract .zip • Flash .hex"]
+  E -->|No| H["Abort Safely<br/>Delete .part file"]
 ```
 
 ---
