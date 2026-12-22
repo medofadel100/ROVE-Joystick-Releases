@@ -1,101 +1,305 @@
 <div align="center">
 
-# ROVE Pilot Console — Official Releases
+# ROVE Pilot Console
 
-**Integrated Custom ROV Control System • Hardware • Embedded Control • Windows Desktop Console • Verified OTA**
+**Vertically Integrated Custom ROV Control Platform**  
+*Custom Isolated Hardware • Deterministic Safety-First Firmware • Windows Engineering Console • Verified Dual-Edition OTA*
 
-Engineered by **Ahmed Fadel**  
-*R&D Engineering — PCB Design • Embedded Systems • Software & Systems Integration*
+Engineered from first principles by **Ahmed Fadel**  
+*R&D Engineer*
 
-![Latest Release](https://img.shields.io/badge/release-v1.4.0-0A66C2?style=flat-square)
+![Release](https://img.shields.io/badge/release-v1.4.0-0A66C2?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows-1D4ED8?style=flat-square)
-![Integrity](https://img.shields.io/badge/downloads-SHA--256%20Verified-059669?style=flat-square)
-![Channel](https://img.shields.io/badge/channel-stable-D97706?style=flat-square)
+![Distribution](https://img.shields.io/badge/edition-Installer%20%2B%20Portable%20USB-059669?style=flat-square)
+![Protocol](https://img.shields.io/badge/protocol-ASCII%20Serial%20v1-6366F1?style=flat-square)
+![Integrity](https://img.shields.io/badge/OTA-SHA--256%20Verified-D97706?style=flat-square)
+![Operation](https://img.shields.io/badge/runtime-100%25%20Standalone-0F766E?style=flat-square)
 
 </div>
 
 ---
 
-## Overview
+## Executive Summary
 
-**ROVE Pilot Console** is a complete, field-ready control platform built as one cohesive product — uniting a **custom multi-zone isolated control board**, **safety-first embedded firmware**, and a **modern Windows desktop console** with built-in firmware deployment and verified over-the-air updates.
+**ROVE Pilot Console** is a field-ready, full-stack robotic control platform designed, architected, and integrated as **one cohesive engineering system** — spanning custom multi-zone isolated hardware, real-time embedded control firmware, a 9-page Windows desktop engineering console, a zero-toolchain onboard firmware updater, and an independent SHA-256 verified OTA release pipeline.
 
-> This public repository hosts **release artifacts, update manifests, and release notes only** (no source code).
+Instead of combining fragile off-the-shelf breakouts with ad-hoc scripts, every layer shares explicit electrical, timing, protocol, and safety contracts built around three engineering principles:
+
+1. **Electrical Isolation & Field Noise Immunity** — Galvanic separation between noisy power/load wiring, analog acquisition, control logic, and the host PC interface.
+2. **Deterministic Standalone Safety** — Once configured, the controller executes **100% standalone** from integrity-checked internal non-volatile memory, enforcing boot-safe states, latched lockouts, emergency stop, and failsafe transitions with zero blocking waits.
+3. **Zero-Friction Deployment & Lifecycle Management** — Operators and technicians calibrate, map, simulate, diagnose, flash firmware, and pull verified updates from a single Windows console — with **zero developer tools required on the client machine**.
+
+> **Public Distribution Notice:** This repository hosts **official compiled release artifacts, versioned OTA manifests, and engineering reference documentation only**. Internal schematics, BOMs, component selections, and source code are maintained separately in a private engineering repository.
 
 ---
 
 ## Latest Release — `v1.4.0`
 
-- **Full Windows Installer (`.exe`):** `ROVE-Pilot-Console-Setup-v1.4.0.exe` (`37,594,141` bytes)  
-  `SHA-256`: `6e9400ebeded6d8fd845b54cbd756811cd0ad1609810196e6702427a10effaf3`  
-  *Recommended for regular PC use — clean installation, Start Menu/Desktop shortcuts, smooth upgrades, settings safely preserved in `%APPDATA%`.*
-- **Portable USB Edition (`.zip`):** `ROVE-Pilot-Console-v1.4.0-portable.zip` (`51,366,017` bytes)  
-  `SHA-256`: `e7f2cc329436fdc54af3b7312ba01cd34acdc4fc727a2505d0a8d41cee290f72`  
-  *Extract onto any folder or USB flash drive and run directly — keeps `appdata/` beside the executable.*
-- **Controller Firmware (`.hex`):** `rove_joystick_firmware_v1.4.0.hex` (`42,915` bytes)  
-  `SHA-256`: `71e8543aafb27a0dfe2e9ea9c843fc2b0fcdd32181117e48016dfd8fa827a778`
-- **Release Notes:** [`notes/v1.4.0.md`](notes/v1.4.0.md)
-- **Download Page:** https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0
+**Direct Download:** https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0
+
+| Edition / Artifact | Filename | Size | SHA-256 Digest | Best For |
+|---|---|---|---|---|
+| **Full Windows Installer** | `ROVE-Pilot-Console-Setup-v1.4.0.exe` | `37.6 MB` (`37,594,141` B) | `6e9400ebeded6d8fd845b54cbd756811cd0ad1609810196e6702427a10effaf3` | Regular PC installations & clean in-place upgrades (preserves user settings in `%APPDATA%`) |
+| **Portable USB Edition** | `ROVE-Pilot-Console-v1.4.0-portable.zip` | `51.4 MB` (`51,366,017` B) | `e7f2cc329436fdc54af3b7312ba01cd34acdc4fc727a2505d0a8d41cee290f72` | Running directly off a USB flash drive or workshop folder (stores `appdata/` beside the executable) |
+| **Controller Firmware** | `rove_joystick_firmware_v1.4.0.hex` | `42.9 KB` (`42,915` B) | `71e8543aafb27a0dfe2e9ea9c843fc2b0fcdd32181117e48016dfd8fa827a778` | Bundled inside both desktop editions and delivered independently over OTA |
+
+**Release Notes:** [`notes/v1.4.0.md`](notes/v1.4.0.md)
 
 ---
 
-## Why This System Stands Out
+## System Architecture
 
-### 1. Purpose-Built Control Hardware
-Designed from first principles for demanding, electrically noisy field environments — never assembled from fragile generic modules:
-- **Multi-Zone Isolation Architecture:** Field/power, control logic, and PC communication domains are separated to reduce noise coupling, ground loops, and transient disturbances.
-- **Protected Power Conditioning:** Fused input protection, regulated supply stages, and isolated power delivery keep the control core stable under real-world loads.
-- **Clean Analog Acquisition:** Dedicated external analog conversion path delivers smooth, stable, and repeatable multi-axis control readings.
-- **Isolated & Protected Output Stages:** Eight independent output channels feature electrical isolation and protection layers built for real industrial/robotics switching loads.
-- **Standalone Field Operation:** The PC is strictly a setup, calibration, diagnostics, and maintenance tool — during normal operation, the board runs **100% standalone**.
-- **Service-Friendly Mechanical Layout:** Practical connectors, clear terminal labeling, and maintainable layout accelerate workshop commissioning and field support.
+The platform enforces strict **domain boundaries** across power, signal acquisition, deterministic control, output actuation, host diagnostics, and cloud release verification:
 
-### 2. Safety-First Embedded Control Engine
-Engineered for predictable, deterministic real-time behavior:
-- **Safe Startup:** All output channels initialize to a safe OFF state before control logic activates.
-- **Validated Persistent Memory:** Calibration, polarity, input roles, output routing, and safety timeouts persist in internal non-volatile memory with integrity checks and safe-default recovery.
-- **Layered Safety Controls:** Software E-Stop, latched input/output lock modes, and automatic communication-loss failsafe protection.
-- **Dynamic Input Remapping:** The spare analog channel can be reassigned purely by software (independent control or drop-in replacement for axes/buttons) with no hardware modification.
-- **Hardware-Consistent Telemetry:** A single unified output evaluation path ensures physical outputs and reported telemetry states stay perfectly aligned across normal, test, and simulation modes.
-- **Built-In Diagnostics:** Real-time streaming, link-health monitoring, input probing, and direct per-channel output testing simplify field verification.
+```mermaid
+flowchart LR
+  subgraph FIELD["Field & Power Zone"]
+    PWR["External Supply<br/>Protection & Regulation"]
+    JOY["Control Inputs<br/>4x Analog Axes + 2x Switches"]
+    LOADS["8x Actuated Loads<br/>OUT1 .. OUT8"]
+  end
+
+  subgraph ISO["Isolation & Conditioning Barrier"]
+    DCDC["Isolated Logic Supply<br/>Galvanic Power Separation"]
+    ADC["External Precision ADC<br/>Dedicated Analog Acquisition"]
+    INISO["Isolated Digital Input Stage<br/>Noise & Transient Barrier"]
+    OUTISO["Isolated High-Side Stage<br/>Protected 8-Channel Drive"]
+  end
+
+  subgraph CORE["Real-Time Control Zone"]
+    MCU["Control Core<br/>Non-Blocking Loop<br/>Integrity-Checked Memory"]
+    ZERO["Zero-Capture Input<br/>Threshold-Guarded"]
+  end
+
+  subgraph HOST["PC & Maintenance Zone"]
+    LINK["USB-Serial Bridge<br/>Telemetry + Direct Flashing"]
+    APP["ROVE Pilot Console<br/>9-Page Desktop Suite"]
+    STORAGE["Adaptive Storage<br/>%APPDATA% or USB appdata/"]
+  end
+
+  subgraph CLOUD["Release & OTA Channel"]
+    MAN["Versioned Manifest<br/>latest.json"]
+    ART["Verified Artifacts<br/>Installer + Portable + HEX"]
+  end
+
+  PWR --> DCDC
+  DCDC --> MCU
+  JOY --> ADC
+  JOY --> INISO
+  ADC -->|Digital Bus| MCU
+  INISO --> MCU
+  ZERO --> MCU
+  MCU -->|8 Control Lines| OUTISO
+  OUTISO --> LOADS
+  MCU <-->|ASCII Protocol v1| LINK
+  LINK <-->|Serial + Built-In Flasher| APP
+  APP <--> STORAGE
+  MAN -->|Version Check| APP
+  ART -->|SHA-256 Verified Download| APP
+```
 
 ---
 
-## Desktop Console — Complete Page-by-Page Overview
+## Deterministic Control Loop & Safety Pipeline
 
-**ROVE Pilot Console** replaces scattered command-line utilities with one clean, high-contrast engineering application designed for both developers and field technicians:
+Every control cycle executes in a strict, bounded, **non-blocking order** so communication bursts, noisy inputs, or mode transitions can never stall safety enforcement or leave outputs in an ambiguous state:
 
-| # | Page | Purpose & Key Capabilities |
+```mermaid
+flowchart TD
+  A["1. Host Command Polling<br/>Strict parse + range validation"] --> B["2. Monotonic Timestamp Capture<br/>Overflow-safe link watchdog"]
+  B --> C{"USB Link Timeout?"}
+  C -->|Yes| D["Force Failsafe:<br/>Clear Sim • Outputs Safe • Return RUN"]
+  C -->|No| E["3. Multi-Channel Input Acquisition<br/>External ADC + Link-Health Bit"]
+  D --> E
+  E --> F["4. Signal Conditioning & Filtering<br/>Zero / Deadband / Range / Debounce"]
+  F --> G["5. Dynamic Role & 8x10 Routing Matrix<br/>Spare Channel Remap + Source Eval"]
+  G --> H["6. Unified Safety Arbiter<br/>E-Stop • Lock Modes • Test Overrides"]
+  H --> I["7. Actuate Physical Outputs<br/>OUT1 .. OUT8"]
+  I --> J["8. 20 Hz Telemetry Broadcast<br/>Identical Output Truth"]
+  J --> A
+```
+
+---
+
+## Operating Modes & Safety State Machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> BOOT_SAFE : Power On (All Outputs LOW)
+  BOOT_SAFE --> RUN_JOYSTICK : Integrity-Checked Config Loaded
+
+  RUN_JOYSTICK --> TEST_NO_OUT : MODE 1 (Safe Logic Validation)
+  TEST_NO_OUT --> RUN_JOYSTICK : MODE 0 / RESET
+
+  RUN_JOYSTICK --> TEST_WITH_OUT : MODE 2 (Per-Channel HW Test)
+  TEST_WITH_OUT --> RUN_JOYSTICK : MODE 0 / RESET / Timeout
+
+  RUN_JOYSTICK --> SIM_GUI : MODE 3 (On-Screen / Gamepad)
+  RUN_JOYSTICK --> SIM_KEYBOARD : MODE 4 (Keyboard Sim)
+  SIM_GUI --> RUN_JOYSTICK : MODE 0 / Timeout
+  SIM_KEYBOARD --> RUN_JOYSTICK : MODE 0 / Timeout
+
+  RUN_JOYSTICK --> ESTOP_LATCHED : ESTOP_ON
+  TEST_WITH_OUT --> ESTOP_LATCHED : ESTOP_ON
+  SIM_GUI --> ESTOP_LATCHED : ESTOP_ON
+  SIM_KEYBOARD --> ESTOP_LATCHED : ESTOP_ON
+  ESTOP_LATCHED --> RUN_JOYSTICK : ESTOP_OFF / RESET
+```
+
+---
+
+## Engineering Pillars
+
+### 1. Custom Isolated Hardware Architecture
+Purpose-built for harsh, electrically noisy robotics environments where inductive transients, long tether runs, and ground loops compromise unprotected designs:
+
+| Engineering Domain | Architecture & Operational Value |
+|---|---|
+| **3-Zone Isolation Topology** | Physically and electrically partitioned **Field/Power**, **Control Logic**, and **Host PC** zones dramatically reduce cross-domain noise, ground bounce, and spurious resets. |
+| **Hardened Power Conditioning** | Input fusing, reverse-polarity resilience, regulated field rail, bulk/local decoupling, and isolated logic power delivery protect the control core under dynamic load changes. |
+| **Dedicated Analog Acquisition** | External multi-channel analog conversion with per-axis RC conditioning isolates sensitive joystick measurements from switching noise and ensures repeatable centering. |
+| **Isolated Digital Inputs** | Galvanically isolated discrete switch channels decouple external operator pushbuttons from the low-voltage control domain. |
+| **Protected 8-Channel Output Drive** | Optically isolated, protected high-side output stage drives eight independent field loads safely while shielding logic from inductive kickback and wiring faults. |
+| **Single-Cable Host Interface** | Integrated USB-serial interface handles live telemetry, bidirectional configuration sync, diagnostics, and direct onboard firmware updates over one cable. |
+| **Commissioning & Serviceability** | Clear terminal labeling, modular connectors, status indication, and dedicated isolation/test access points accelerate bench validation and field repairs. |
+
+### 2. Safety-First Embedded Control Engineering
+Designed as a deterministic, resource-disciplined control core suitable for unattended standalone operation:
+
+- **Boot-Safe Guarantee:** All eight physical outputs initialize to a guaranteed safe OFF state before peripherals, persistent memory, or control logic become active.
+- **Integrity-Checked Persistent Storage:** Complete configuration profile (calibration axes, deadbands, range gates, polarity, filter parameters, failsafe timeout, spare-channel role, output routing matrix, and zero-capture enable flag) stored in internal non-volatile memory with header magic, schema versioning, and **checksum validation** — automatically recovering to safe defaults on corruption or mismatch.
+- **External ADC Link-Health Verification:** Protocol-level response validation distinguishes a valid full-scale analog reading from a disconnected or unpowered acquisition stage.
+- **Multi-Stage Signal Conditioning:** Per-axis center/deadband/min/max gating, configurable button polarity, consecutive-sample confirmation, and non-blocking time-based debouncing prevent false actuation under vibration or electrical noise.
+- **Threshold-Guarded Zero Capture:** Hardware zero-calibration requires a valid released state after boot plus high-confidence voltage threshold confirmation, and can be persistently enabled/disabled from the desktop console without removing hardware.
+- **Software-Defined Spare Channel:** The 4th analog input can be reassigned purely by software to act independently (analog/threshold source) or as a drop-in replacement for any axis or button — enabling field adaptation with zero rewiring.
+- **Single Source of Truth (`effectiveOutput`):** One shared arbitration function drives both physical output pins and telemetry reporting — ensuring the GUI always reflects actual hardware state across normal operation, E-Stop, lockouts, simulation, and test overrides.
+- **Silent Keepalive & Safe Diagnostics:** `20 Hz` structured key-value telemetry paired with silent host keepalives keeps the live serial monitor clean and uncluttered while maintaining continuous watchdog supervision.
+
+### 3. Resource Discipline & Runtime Footprint
+
+The firmware leaves generous flash and memory headroom for future protocol extensions, safety logic, and field diagnostics — using static allocation inside the control loop:
+
+```mermaid
+xychart-beta
+  title "Firmware Resource Budget (% of Available MCU Capacity)"
+  x-axis ["Program Flash", "Runtime RAM"]
+  y-axis "Utilization (%)" 0 --> 100
+  bar [49, 47]
+```
+
+| Metric | Value | Engineering Implication |
 |---|---|---|
-| **1** | **Dashboard** | Live system overview showing connection state, operating mode, USB link health, E-Stop, lock status, analog link health, and real-time output states. Includes immediate safety controls, one-click board config loading, **auto-load on connect**, and a smart pending-sync banner whenever local changes have not yet been committed to the board. |
-| **2** | **I/O Map & Live** | Side-by-side live view connecting every input channel (`X`, `Y`, `Z`, `SP`, buttons, zero button, USB link) to every output terminal (`OUT1..OUT8`) — displaying raw values, mapped sources, live `ON`/`OFF` states, and clear human-readable trace descriptions. |
-| **3** | **Calibration & Mapping** | Complete axis calibration (`Zero`, `Deadband`, `Min`, `Max` with live reading capture), dynamic spare-input role configuration, button polarity control, enable/disable toggle for the physical zero-capture button, and flexible 8-channel output mapping. Save locally, pull from board, commit permanently to internal board memory, or export reproducible setup bundles. |
-| **4** | **Simulation & Control** | Safe bench and field testing without moving physical controls. Manual on-screen controls, customizable keyboard mapping, and USB gamepad/joystick support — with automatic simulation-mode switching and live output feedback pills reported directly from the board. |
-| **5** | **Firmware / Burn** | Built-in direct firmware flashing with **zero external tools or developer software required** on the client PC. Features automatic serial port handling, live stage/progress tracking, setup bundle export, and a **One-Click Complete Setup** flow (flash firmware + apply all settings + save permanently to internal memory). |
-| **6** | **Updates (OTA)** | Checks the official release manifest automatically or on demand, compares desktop app and connected board firmware versions **independently**, shows release notes, and verifies **SHA-256 checksums** before any downloaded file can be used. |
-| **7** | **Wiring / Guide** | Quick-reference terminal connection guide paired with a **live active configuration summary** that reflects the board's current output mapping, spare-input role, polarity, and zero-button state. |
-| **8** | **About / Board Info** | High-level overview of the custom board architecture, embedded control capabilities, and desktop platform philosophy. |
-| **9** | **Settings / Logs** | Split-pane engineering diagnostics console with a permanently visible **Serial Monitor** (`Auto-scroll` freeze, `Pause`/`Resume` buffering, telemetry filter, exportable logs, and pinned manual command bar) right beside **Quick Commands**, **Test Modes**, **Per-Channel Output Test** (`OUT1..OUT8` + `ALL OFF`), **Application Log**, and a **Command Reference**. |
+| **Program Flash Utilization** | `~49%` used (`~51%` headroom) | Room for future features, diagnostics, and safety modules |
+| **Static RAM Utilization** | `~47%` used (`~53%` headroom) | Wide stack safety margin; predictable runtime memory |
+| **Control Loop Style** | Non-blocking monotonic scheduler | Fast serial command response with deterministic timing |
+| **Telemetry Stream Rate** | `20 Hz` (`50 ms` interval) | Smooth real-time visualization without saturating serial bandwidth |
+| **Failsafe Watchdog** | Configurable `100 – 10,000 ms` | Immediate return to safe standalone state on host loss |
 
 ---
 
-## How OTA Updates Work
+## Desktop Engineering Console — Complete 9-Page Reference
 
-1. On startup (or when clicking **Check for Updates**), the desktop console reads the public manifest:  
-   `https://raw.githubusercontent.com/medofadel100/ROVE-Joystick-Releases/main/latest.json`
-2. It compares the **installed desktop version** and **connected board firmware version** independently against the latest published release.
-3. Operators review release notes and download either the **Desktop App Package** or **Controller Firmware** separately.
-4. Every download is automatically checked against its published **SHA-256 digest** before use.
+**ROVE Pilot Console** replaces fragmented serial terminals, flash scripts, and manual spreadsheets with one high-contrast Windows application tailored for both R&D engineers and field technicians:
 
-### Release Policy
-- **Private Repository:** Full engineering source code, hardware design documentation, firmware, and build pipelines.
-- **Public Repository (this repo):** Signed/hashed release artifacts, update manifest, and operator documentation only.
+| # | Page | Role | Key Controls & Engineering Value |
+|---|---|---|---|
+| **1** | **Dashboard** | Live Operations & Safety | Serial connection management, **`Auto-load settings from board on connect`** toggle + manual **`Load Settings from Board`**, instant safety buttons (**Emergency Stop**, **Release E-Stop**, **Reset**, **Save Zero**, **Factory Reset**), live status cards (`MODE`, `USB LINK`, `E-STOP`, `LOCK`, `SAVE INPUT`, `ADC LINK`, `OUTPUTS`), persistent top status pills, and a smart **Pending Sync Banner** that triggers strictly when board-affecting parameters diverge locally. |
+| **2** | **I/O Map & Live** | Real-Time Signal Tracing | Side-by-side live matrix linking every **Input** (`X`, `Y`, `Z`, `SP`, `BT1`, `BT2`, `SAVE_POS`, `USB LINK`) with raw reading, meaning, and **downstream outputs driven**, next to every **Output** (`OUT1..OUT8`) with mapped source ID, source label, live `ON`/`OFF` state, and plain-language status. Turns commissioning and fault isolation into a glance. |
+| **3** | **Calibration & Mapping** | Tuning & Standalone Persistence | Configure failsafe timeout, button polarity, persistent **`SAVE_POS` enable/disable**, and dynamic **spare-channel role**. Full **Axes Calibration Table** (`Zero`, `Deadband`, `Min`, `Max`, live reading, suggested zero, one-click `Capture Zero`, safe-default deadband). Flexible **8-Channel Output Matrix**, bidirectional **Load from Board** / **Apply to Board**, JSON import/export, and reproducible bundle generation. |
+| **4** | **Simulation & Control** | Hardware-in-the-Loop Bench Testing | Ten tactile manual triggers (`X±`, `Y±`, `Z±`, `SP±`, `BT1`, `BT2`) that automatically switch the controller into simulation mode and actuate real mapped outputs. Includes a **Live Feedback from Board** strip with **8 real-time `OUT1..OUT8` pills**, `Clear All Sim` & `Exit SIM -> RUN`, customizable **Keyboard Mapping** (press-key capture), and native **USB Gamepad / Joystick Mapping** (live axis/button capture). |
+| **5** | **Firmware / Burn** | Zero-Toolchain Deployment | Clean scrollable workflow housing a **built-in direct firmware flasher** (no external flashing software or developer IDE on the client PC). Automatically closes/reopens the serial session around updates, displays live stage progress, generates complete deployment bundles, and offers **One-Click Complete Setup** (flash firmware → reconnect → push all settings → commit permanently). |
+| **6** | **Updates (OTA)** | Dual-Edition Verified Updates | Displays app version, live board firmware version, **detected Edition** (`Installed` vs. `Portable`), and active data directory. Checks `latest.json` automatically or on demand, renders release notes, and provides three independent **SHA-256 verified** downloads: **Full Installer (`.exe`)**, **Portable Edition (`.zip`)**, and **Controller Firmware (`.hex`)** — with clean close-and-launch upgrades for the installer. |
+| **7** | **Wiring / Guide** | Field Reference That Stays Live | Operator-friendly terminal guide paired with a **live Active Board Configuration panel** that updates instantaneously whenever settings are pulled from the controller, edited, or saved — displaying live `OUT1..OUT8` assignments, spare-channel role, polarity, and zero-capture state. |
+| **8** | **About / Board Info** | System Overview | Concise summary of the custom control hardware design, safety-first embedded philosophy, and integrated desktop workflow directly inside the application. |
+| **9** | **Settings / Logs** | Split-Pane Diagnostics Workbench | Draggable dual-pane layout keeps a high-speed **Serial Monitor** pinned on the left with **`Auto-scroll` freeze**, **`Pause` / `Resume (N)`** buffering (never pauses telemetry parsing or disk logging), **`Hide TELEM`** filter, log export, and a **permanently visible command bar**. The independently scrollable right pane hosts **Quick Commands**, **Test Modes**, **Per-Channel Output Test** (`OUT1..OUT8 ON/OFF` + `ALL OFF`, auto-switches to output test mode with live readout), **Application Log**, and a **Command Reference**. |
+
+### Internal Software Architecture Highlights
+- **Bidirectional Atomic Config Sync:** Reading active board settings parses the full configuration snapshot and updates **all 9 pages simultaneously** — guaranteeing edits always begin from the controller's true live state rather than stale local files.
+- **Adaptive Dual-Edition Storage:** Installed builds store user configuration and logs under `%APPDATA%\ROVE-Pilot-Console\` so upgrades never erase calibration; Portable USB builds store `appdata/` right next to the executable so the entire workstation travels on one flash drive.
+- **Thread-Safe Serial & Logging Engine:** Dedicated background I/O thread with queued TX, silent keepalive, guarded UI signal dispatch, automatic session logging to disk, and deterministic clean teardown on exit.
+- **Independent Cryptographic Verification:** Every downloaded binary — installer, portable archive, or firmware image — is validated against its published `SHA-256` digest before it can be executed or flashed.
+
+---
+
+## Serial Protocol Overview (`PROTO_VER=1`)
+
+Human-readable, line-delimited ASCII protocol designed for both automated desktop control and transparent bench diagnostics:
+
+| Category | Capabilities |
+|---|---|
+| **Discovery & Health** | Connectivity probe, silent host keepalive, firmware/protocol identity, runtime status snapshot, full config readback, self-documenting command help |
+| **Acquisition & Diagnostics** | On-demand single telemetry frame, continuous stream toggle, raw analog-bus link diagnostic, multi-pin voltage/pull diagnostic |
+| **Safety & Mode Control** | Mode switching (`RUN`, `TEST_NO_OUT`, `TEST_WITH_OUT`, `SIM_GUI`, `SIM_KEYBOARD`), latched locks (`NONE`, `INPUTS`, `OUTPUTS`, `BOTH`), E-Stop assert/release, runtime reset, factory reset |
+| **Persistent Calibration** | Zero capture, explicit commit, boot auto-zero toggle, failsafe timeout, input polarity, zero-button enable/disable, spare-channel role, per-axis calibration, per-output routing |
+| **Bench Simulation & Test** | Per-source simulation inputs, bulk simulation clear, per-channel hardware output override, bulk output clear |
+
+---
+
+## Verified OTA Release Flow
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant App as ROVE Pilot Console (Client)
+  participant Repo as Public Release Manifest (latest.json)
+  participant Assets as GitHub Releases Artifacts
+
+  App->>Repo: GET latest.json (startup or manual check)
+  Repo-->>App: schemaVersion + app / portable / firmware metadata + SHA-256
+  App->>App: Compare App & Board Firmware versions independently
+  Note over App: Display available updates & release notes
+  App->>Assets: Download selected artifact (.exe / .zip / .hex)
+  Assets-->>App: Stream to temporary .part file
+  App->>App: Compute SHA-256 & verify exact match
+  alt Checksum Valid
+    App->>App: Atomically rename .part -> final file
+    Note over App: Launch installer (clean auto-close) or flash HEX directly
+  else Checksum Mismatch
+    App->>App: Delete .part file & abort safely
+  end
+```
+
+---
+
+## Repository Structure
+
+### Split-Repository Engineering Model
+
+| Repository | Visibility | Responsibility |
+|---|---|---|
+| `ROVE-Joystick-Control` | **Private** | Complete engineering source: hardware design files, embedded firmware, desktop source code, packaging pipelines, specifications, and validation tooling. |
+| `ROVE-Joystick-Releases` *(this repo)* | **Public** | Distribution & OTA channel only (zero source code): versioned manifests, compiled binaries, firmware images, checksums, and release notes. |
+
+### Public Release Repository Layout
+
+```text
+ROVE-Joystick-Releases/
+├── latest.json              # Active OTA manifest (app installer, portable zip, firmware hex + SHA-256)
+├── notes/
+│   └── v1.4.0.md            # Versioned release notes (v1.3.x archived alongside)
+├── app/                     # Historical desktop package metadata / assets
+├── firmware/                # Historical firmware release assets
+└── README.md                # Technical overview & release documentation
+```
+
+*(Compiled binary assets for each version are hosted under GitHub Releases tags with published byte sizes and `SHA-256` digests.)*
+
+---
+
+## Getting Started
+
+1. **Choose your edition** from the [`v1.4.0` Release Page](https://github.com/medofadel100/ROVE-Joystick-Releases/releases/tag/v1.4.0):
+   - **PC Installation:** Run `ROVE-Pilot-Console-Setup-v1.4.0.exe` (upgrades previous installations smoothly while keeping saved settings).
+   - **USB Flash Drive:** Extract `ROVE-Pilot-Console-v1.4.0-portable.zip` to any folder or flash drive and run `ROVE-Pilot-Console.exe`.
+2. **Connect** the controller over USB, open **Dashboard**, select the serial port, and click **CONNECT**.
+3. Active controller settings automatically synchronize across every page.
+4. Use **Updates** anytime to check and pull verified updates for either the desktop console or controller firmware independently.
 
 ---
 
 ## Manual Downloads
 
-All published versions are available directly from GitHub Releases:  
+All releases and historical versions:  
 https://github.com/medofadel100/ROVE-Joystick-Releases/releases
 
 ---
@@ -103,4 +307,4 @@ https://github.com/medofadel100/ROVE-Joystick-Releases/releases
 ## Author
 
 **Ahmed Fadel**  
-*R&D Engineering — PCB Design • Embedded Systems • Desktop Software • System Integration*
+*R&D Engineer*
